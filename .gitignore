@@ -1,0 +1,14 @@
+*
+!*/
+!.gitignore
+!.gitattributes
+!*.cs
+!*.ps1
+!*.py
+!*.md
+!SHA256SUMS.txt
+!/downloads/*.zip
+**/test-bin/
+**/__pycache__/
+**/bin/
+**/obj/
