@@ -1,2 +1,6 @@
 * text=auto eol=lf
 *.zip binary
+*.png binary
+/src/NightmareMAX/*/LICENSE.md -text
+/src/NightmareMAX/*/*.cs -text
+/src/NightmareMAX/*/*.csproj -text

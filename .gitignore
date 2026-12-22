@@ -12,3 +12,5 @@
 **/__pycache__/
 **/bin/
 **/obj/
+!/src/NightmareMAX/*/*.png
+!/src/NightmareMAX/*/EnchantingCoinDrop.csproj
