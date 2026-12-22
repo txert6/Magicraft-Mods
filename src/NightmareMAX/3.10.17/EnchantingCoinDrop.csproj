@@ -1,0 +1,169 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 可选:把游戏路径写进 GamePath.props,或设环境变量 MAGICRAFT_DIR,或 dotnet build -p:GameDir=... -->
+  <Import Project="GamePath.props" Condition="Exists('GamePath.props')" />
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>EnchantingCoinDrop</AssemblyName>
+    <RootNamespace>EnchantingCoinDrop</RootNamespace>
+    <Version>3.10.17</Version>
+    <!-- 9.0 才能写 BlobAssetReference<BlobArray<ItemInfo>> 这类"非托管构造类型" -->
+    <LangVersion>9.0</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GameDir Condition="'$(GameDir)' == '' or !Exists('$(GameDir)\Magicraft.exe')">$(MAGICRAFT_DIR)</GameDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="NightmareMaxMap.png">
+      <LogicalName>EnchantingCoinDrop.NightmareMaxMap.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="portrait.png">
+      <LogicalName>EnchantingCoinDrop.portrait.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="meme00.png">
+      <LogicalName>EnchantingCoinDrop.meme00.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="meme01.png">
+      <LogicalName>EnchantingCoinDrop.meme01.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="meme02.png">
+      <LogicalName>EnchantingCoinDrop.meme02.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="meme03.png">
+      <LogicalName>EnchantingCoinDrop.meme03.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="meme04.png">
+      <LogicalName>EnchantingCoinDrop.meme04.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="meme05.png">
+      <LogicalName>EnchantingCoinDrop.meme05.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="meme06.png">
+      <LogicalName>EnchantingCoinDrop.meme06.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="meme07.png">
+      <LogicalName>EnchantingCoinDrop.meme07.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="meme08.png">
+      <LogicalName>EnchantingCoinDrop.meme08.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="meme09.png">
+      <LogicalName>EnchantingCoinDrop.meme09.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="meme10.png">
+      <LogicalName>EnchantingCoinDrop.meme10.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="meme11.png">
+      <LogicalName>EnchantingCoinDrop.meme11.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="meme12.png">
+      <LogicalName>EnchantingCoinDrop.meme12.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="meme13.png">
+      <LogicalName>EnchantingCoinDrop.meme13.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="meme14.png">
+      <LogicalName>EnchantingCoinDrop.meme14.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="meme15.png">
+      <LogicalName>EnchantingCoinDrop.meme15.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="meme16.png">
+      <LogicalName>EnchantingCoinDrop.meme16.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="meme17.png">
+      <LogicalName>EnchantingCoinDrop.meme17.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="meme18.png">
+      <LogicalName>EnchantingCoinDrop.meme18.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="meme19.png">
+      <LogicalName>EnchantingCoinDrop.meme19.png</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(GameDir)\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GameDir)\BepInEx\core\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameDir)\Magicraft_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameDir)\Magicraft_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(GameDir)\Magicraft_Data\Managed\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(GameDir)\Magicraft_Data\Managed\UnityEngine.UIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(GameDir)\Magicraft_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AnimationModule">
+      <HintPath>$(GameDir)\Magicraft_Data\Managed\UnityEngine.AnimationModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>$(GameDir)\Magicraft_Data\Managed\UnityEngine.AudioModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>$(GameDir)\Magicraft_Data\Managed\UnityEngine.ImageConversionModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(GameDir)\Magicraft_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(GameDir)\Magicraft_Data\Managed\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.Entities">
+      <HintPath>$(GameDir)\Magicraft_Data\Managed\Unity.Entities.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.Mathematics">
+      <HintPath>$(GameDir)\Magicraft_Data\Managed\Unity.Mathematics.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.Collections">
+      <HintPath>$(GameDir)\Magicraft_Data\Managed\Unity.Collections.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="netstandard">
+      <HintPath>$(GameDir)\Magicraft_Data\Managed\netstandard.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.Physics2DModule">
+      <HintPath>$(GameDir)\Magicraft_Data\Managed\UnityEngine.Physics2DModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.InputSystem">
+      <HintPath>$(GameDir)\Magicraft_Data\Managed\Unity.InputSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameDir)\Magicraft_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
