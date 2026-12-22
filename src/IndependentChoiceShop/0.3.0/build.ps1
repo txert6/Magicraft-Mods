@@ -1,0 +1,14 @@
+param([Parameter(Mandatory=$true)][string]$GameDir)
+$ErrorActionPreference='Stop'
+$m=Join-Path $GameDir 'Magicraft_Data\Managed'
+$sdk=((dotnet --list-sdks | Select-Object -First 1) -split '\s+')[0]
+$csc=Join-Path "$env:ProgramFiles\dotnet\sdk\$sdk" 'Roslyn\bincore\csc.dll'
+$out=Join-Path $PSScriptRoot 'IndependentChoiceShop.dll'
+$names='mscorlib','System','System.Core','netstandard','Assembly-CSharp','UnityEngine','UnityEngine.CoreModule','UnityEngine.IMGUIModule','UnityEngine.InputLegacyModule','UnityEngine.TextRenderingModule','UnityEngine.UI','UnityEngine.UIModule','UnityEngine.InputModule','Unity.Mathematics','Unity.Collections','Unity.Entities','Unity.Transforms'
+$refs=@($names | ForEach-Object {'/reference:'+(Join-Path $m ($_+'.dll'))})
+$refs+=('/reference:'+(Join-Path $GameDir 'BepInEx\core\BepInEx.dll'))
+$all='ChoiceShop','GameBindings','NativeCheckout','CheckoutPolicy.g','DirectCheckout','StagedInsertion','FirstVacantSlot','ShopCardButton','ShopViewBindings','ShopWindow'
+$s=@($all|ForEach-Object{Join-Path $PSScriptRoot ($_+'.cs')})
+& dotnet $csc /nologo /nostdlib+ /target:library /langversion:latest /optimize+ /deterministic+ "/out:$out" @refs @s
+if($LASTEXITCODE -ne 0){throw "Compiler exit $LASTEXITCODE"}
+Get-FileHash -LiteralPath $out -Algorithm SHA256
